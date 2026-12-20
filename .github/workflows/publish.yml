@@ -15,13 +15,48 @@ jobs:
       id-token: write
 
     steps:
-      - name: Checkout RoboNav Website
+      - name: Checkout project
         uses: actions/checkout@v6
 
-      - name: Deploy to Hugging Face
-        uses: huggingface/hub-sync@v0.4.0
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          github_repo_id: ai-lab-project/RoboNav-Website
-          huggingface_repo_id: RoboNav/AI-Lab-Project-Website
-          repo_type: space
-          trusted_publishing: true
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build RoboNav Website
+        run: npm run build
+
+      - name: Configure Static Space
+        run: |
+          cat > dist/README.md <<'EOF'
+          ---
+          title: RoboNav Website
+          emoji: 🤖
+          colorFrom: blue
+          colorTo: green
+          sdk: static
+          app_file: index.html
+          fullWidth: true
+          ---
+
+          # RoboNav Website
+
+          [GitHub Repository](https://github.com/ai-lab-project/RoboNav-Website)
+          EOF
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Hugging Face CLI
+        run: pip install "huggingface_hub>=1.19.0"
+
+      - name: Publish website to Hugging Face
+        env:
+          HF_OIDC_RESOURCE: spaces/RoboNav/AI-Lab-Project-Website
+        run: |
+          hf upload RoboNav/AI-Lab-Project-Website ./dist . --repo-type space --commit-message "RoboNav Website"
