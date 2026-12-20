@@ -1,0 +1,27 @@
+name: RoboNav Website Deployment
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout RoboNav Website
+        uses: actions/checkout@v6
+
+      - name: Deploy to Hugging Face
+        uses: huggingface/hub-sync@v0.4.0
+        with:
+          github_repo_id: ai-lab-project/RoboNav-Website
+          huggingface_repo_id: RoboNav/AI-Lab-Project-Website
+          repo_type: space
+          trusted_publishing: true

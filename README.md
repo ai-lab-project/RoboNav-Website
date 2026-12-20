@@ -11,7 +11,7 @@ fullWidth: true
 
 # RoboNav Website
 
-**[Open the live website](https://huggingface.co/spaces/RoboNav/RoboNav-Website)** · [GitHub source](https://github.com/ai-lab-project/RoboNav-Website)
+**[Open the live website](https://huggingface.co/spaces/RoboNav/AI-Lab-Project-Website)** · [GitHub source](https://github.com/ai-lab-project/RoboNav-Website)
 
 An AI Lab project comparing Greedy Best-First Search (GBFS) and A* in a grid-based autonomous robot navigation environment.
 
@@ -66,7 +66,7 @@ The generated `dist/` directory contains the complete static website, including 
 
 The GitHub source is maintained at https://github.com/ai-lab-project/RoboNav-Website.
 
-The live website is hosted on the public Hugging Face Static Space at https://huggingface.co/spaces/RoboNav/RoboNav-Website.
+The live website is hosted on the public Hugging Face Static Space at https://huggingface.co/spaces/RoboNav/AI-Lab-Project-Website.
 
 For deployment, use the separately packaged prebuilt Static Space files. Upload the contents of that package (not the ZIP itself) into the root of the Space. Its README uses app_file: index.html, so no npm build, server, access token or GitHub Actions workflow is required.
 
