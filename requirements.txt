@@ -1,0 +1,6 @@
+# Optional notebook visualization dependencies; Python engine is standard-library only.
+numpy>=1.26
+matplotlib>=3.8
+pandas>=2.0
+ipython>=8
+jupyter>=1.0

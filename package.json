@@ -1,0 +1,24 @@
+{
+  "name": "robonav-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:runtime": "node scripts/copy-pyodide.mjs",
+    "dev": "npm run prepare:runtime && vite --host 0.0.0.0",
+    "build": "npm run prepare:runtime && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test:python": "python -m unittest discover -s tests -v"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "pyodide": "0.28.2",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "three": "^0.178.0"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5",
+    "@vitejs/plugin-react": "^4.5.2"
+  }
+}
